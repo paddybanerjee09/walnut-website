@@ -1,0 +1,10 @@
+---
+import { faInstagram, faTiktok, faYoutube, faDiscord, faLinkedin, faGithub } from '@fortawesome/free-brands-svg-icons';
+const icons = { Instagram: faInstagram, TikTok: faTiktok, YouTube: faYoutube, Discord: faDiscord, LinkedIn: faLinkedin, GitHub: faGithub };
+interface Props { name: keyof typeof icons }
+const { name } = Astro.props;
+const [width, height, , , path] = icons[name].icon;
+---
+<svg aria-hidden="true" width="25" height="25" viewBox={`0 0 ${width} ${height}`} fill="currentColor">
+  <path d={String(path)} />
+</svg>

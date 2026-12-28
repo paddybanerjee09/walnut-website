@@ -1,0 +1,102 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Roman SD";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Roman.ttf") format("truetype");
+}
+@font-face {
+  font-family: Caligo;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/Caligo.ttf") format("truetype");
+}
+
+/* Match average glyph widths measured on Walnut headings and introduction. */
+@font-face {
+  font-family: "Walnut Title Fallback";
+  src: local("Georgia");
+  size-adjust: 120.3%;
+  ascent-override: 67%;
+  descent-override: 10.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Walnut Body Fallback";
+  src: local("Trebuchet MS");
+  size-adjust: 81.4%;
+  ascent-override: 117.9%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+
+:root {
+  --abyss: #02202b;
+  --ocean: #005a75;
+  --seafoam: #37b899;
+  --butter: #f8db77;
+  --apricot: #fa9251;
+  --raspberry: #cc4e66;
+  --plum: #704465;
+  --cream: #fff5d9;
+  --paper: #ffebbd;
+  --bark: #582c19;
+  --clay: #b25b31;
+  --moss: #175643;
+  --sky: #94dff4;
+  --roman: "Roman SD", "Walnut Title Fallback", Palatino, Georgia, serif;
+  --caligo: Caligo, "Walnut Body Fallback", "Trebuchet MS", Verdana, sans-serif;
+  --penelope: var(--caligo);
+  --space: clamp(1.25rem, 4vw, 4rem);
+  --room: clamp(3.5rem, 7vw, 7.5rem);
+  --header: 84px;
+  --edge: 3px;
+  --corner: 18px;
+  --press: 190ms cubic-bezier(.2,.85,.35,1.25);
+  --depth: 0 4px 0 var(--bark);
+  color: var(--abyss);
+  background: var(--cream);
+  font-family: var(--caligo);
+  scroll-padding-top: calc(var(--header) + 12px);
+  scrollbar-color: var(--ocean) var(--cream);
+}
+body { margin: 0; font-size: clamp(1.2rem, 1rem + .41vw, 1.46rem); line-height: 1.5; }
+h1,h2,h3 { font: 400 1em/1.14 var(--roman); text-wrap: balance; color: var(--bark); }
+h2 { font-size: clamp(1.72rem, 4.1vw, 3.9rem); }
+h3 { font-size: clamp(1.5rem, 2.7vw, 2.35rem); }
+p { text-wrap: pretty; }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; text-underline-offset: .18em; }
+button { cursor: pointer; }
+::selection { background: var(--butter); color: var(--abyss); }
+:focus-visible {
+  outline: 3px solid var(--abyss);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 8px var(--cream);
+}
+main:focus, section:focus { outline: none; box-shadow: none; }
+.press {
+  background: var(--butter);
+  border: var(--edge) solid var(--bark);
+  color: var(--bark);
+  border-radius: var(--corner);
+  box-shadow: var(--depth);
+  transition: transform var(--press), box-shadow var(--press), background-color var(--press);
+}
+@media (hover:hover) {
+  .press:hover { transform: translateY(-2px) scale(1.035); background: #ffe991; }
+}
+.press:active { transform: translateY(3px); box-shadow: 0 1px var(--bark); }
+.press:focus-visible { box-shadow: 0 0 0 7px var(--cream); }
+@media (max-width: 68rem) {
+  :root { --header: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

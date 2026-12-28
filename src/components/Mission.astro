@@ -1,0 +1,52 @@
+<section id="our-mission" tabindex="-1" aria-labelledby="mission-title">
+  <svg class="ridge" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="var(--ocean)" d="M0 22Q155 75 390 23C688-38 794 120 1116 32Q1262-6 1440 39V73H0Z"/>
+    <path fill="#113e50" d="M0 41Q155 84 390 33C688-20 794 136 1116 48Q1262 12 1440 47V73H0Z"/>
+  </svg>
+  <div class="night">
+    <div class="story">
+      <h2 id="mission-title">Our Mission</h2>
+      <p>A rule you test in a tile puzzle might help you spot a spelling pattern or check a prediction in science. Even a choice of words, a colour or a melody can start with the same question. How is my friend feeling?</p>
+      <p>We want Walnut’s curriculum to complement school. Our aim is to build research-informed puzzles that keep children curious and give them new places to practise reasoning, explore language and express feelings through art and music.</p>
+    </div>
+    <svg class="scope" viewBox="0 0 420 350" aria-hidden="true">
+      <path fill="#215368" d="M26 200C4 117 87 23 179 30S368 47 390 152S326 321 231 313S56 305 26 200"/>
+      <path fill="var(--butter)" d="M301 10C237 46 296 134 361 87C320 164 199 76 278 17Z" stroke="#ffe9a2" stroke-width="5" stroke-linejoin="round"/>
+      <g fill="#fff2a2">
+        <path d="M94 44l7 19 17 4-17 5-7 21-6-21-17-5 17-4ZM357 146l4 13 13 4-13 4-4 14-4-14-13-4 13-4Z"/>
+        {[[62,147],[172,72],[156,101],[226,28],[305,146],[316,212],[48,196],[346,46],[329,31],[240,187],[226,202],[65,114]].map(([x,y],i) => <circle cx={x} cy={y} r={2+i%3}/>)}
+      </g>
+      <path d="M25 290Q183 214 399 289Q261 384 25 290" fill="#146858"/>
+      <path d="M26 291Q163 241 377 302Q220 362 26 291" fill="#359a67"/>
+      <g stroke="#372534" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M160 168L79 293L94 296L164 209L177 316L195 316L184 206L250 295L268 290L184 162Z" fill="#d58544"/>
+        <path d="M169 209L182 292M149 205L103 266M205 210L249 272" stroke="#ffbb67" stroke-width="4"/>
+        <g transform="translate(158 160) rotate(-28)">
+          <path d="M-98-13H-50V13H-98Z" fill="#fa9c39"/>
+          <path d="M-65-20H12V20H-65Z" fill="#f0b852"/>
+          <path d="M-7-26L94-34V34L-7 26Z" fill="#d87738"/>
+          <path d="M-103-20H-92V20H-103ZM-21-28H-5V28H-21ZM78-38H99V38H78Z" fill="#ffe184"/>
+          <path d="M9-15L67-20M-54-8H-35" stroke="#ffe58d" stroke-width="8"/>
+          <ellipse cx="99" rx="11" ry="37" fill="#53c7c5"/>
+        </g>
+        <circle cx="174" cy="183" r="19" fill="#ffc05e"/><circle cx="174" cy="183" r="5" fill="#704465"/>
+      </g>
+      <use href="#sprout" transform="translate(321 296) rotate(18) scale(.83)"/>
+      <use href="#sprout" transform="translate(66 282) rotate(-18) scale(.69)"/>
+    </svg>
+  </div>
+</section>
+<style>
+  section { position: relative; background: #113e50; color: var(--cream); padding: clamp(3rem,5vw,6rem) var(--space); }
+  .ridge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(2rem,4.6vw,5rem); }
+  .night { display: flex; max-width: 73rem; margin: 0 auto; align-items: center; gap: 6%; }
+  h2 { color: var(--butter); }
+  p { margin-top: 1.15em; }
+  .scope { width: 39%; flex-shrink: 0; }
+  @media (max-width: 48rem) {
+    .night { flex-direction: column; }
+    .story { max-width: 32rem; }
+    h2 { text-align: center; }
+    .scope { width: min(78%,20rem); margin-top: 2rem; }
+  }
+</style>

@@ -1,0 +1,171 @@
+---
+import Icon from './Icon.astro';
+import BrandIcon from './BrandIcon.astro';
+import { socials } from '../data/contact';
+const links = [
+  ['About Walnut', '/#about-walnut', 'book'],
+  ['Our Mission', '/#our-mission', 'compass'],
+  ['Meet the Team', '/#meet-the-team', 'team'],
+  ['Contact Us', '/#contact-us', 'letter'],
+  ['Game', '/game/', 'game'],
+] as const;
+const networks = Object.keys(socials) as (keyof typeof socials)[];
+---
+<header id="canopy">
+  <div class="bar">
+    <a class="brand" href="/" aria-label="Walnut home">
+      <img src="/brand/walnut-128.webp" alt="" width="58" height="58" />
+      <span>Walnut</span>
+    </a>
+    <button type="button" class="toggle press" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+      <Icon name="menu"/><Icon name="close"/>
+    </button>
+    <div class="fold">
+      <nav id="main-nav" aria-label="Main">
+        {links.map(([label, href, name]) => (
+          <a href={href} class:list={{ press: name === 'game' }} aria-current={Astro.url.pathname === href ? 'page' : undefined}>
+            <Icon name={name}/>{label}
+          </a>
+        ))}
+      </nav>
+      <div class="socials">
+        {networks.map(name => socials[name] ?
+          <a aria-label={name} href={socials[name]}><BrandIcon name={name}/></a>
+          : <span role="img" aria-label={name}><BrandIcon name={name}/></span>)}
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('#canopy')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.toggle')!;
+  const links = [...header.querySelectorAll<HTMLAnchorElement>('nav a')];
+  const narrow = matchMedia('(max-width: 68rem)');
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const setMenu = (open: boolean) => {
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) links[0].focus({preventScroll: true});
+  };
+  toggle.addEventListener('click', () => setMenu(!isOpen()));
+  header.addEventListener('click', event => {
+    if (event.target instanceof Element && event.target.closest('a')) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && isOpen()) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
+  for (const event of ['pointerdown', 'focusin']) {
+    document.addEventListener(event, e => {
+      if (isOpen() && e.target instanceof Node && !header.contains(e.target)) setMenu(false);
+    });
+  }
+  narrow.addEventListener('change', () => setMenu(false));
+  const sections = [...document.querySelectorAll('main section[id]')];
+  if (sections.length) {
+    let active = '';
+    const update = () => {
+      const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = end ? sections.at(-1) : sections.findLast(section =>
+        section.getBoundingClientRect().top <= header.offsetHeight + innerHeight * .27);
+      const id = current ? '#' + current.id : '';
+      if (id === active) return;
+      active = id;
+      for (const link of links) {
+        if (id && link.hash === id) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+</script>
+<style>
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--cream);
+    border-bottom: 3px solid var(--bark);
+    color: var(--bark);
+    box-shadow: 0 4px 0 #582c1926;
+  }
+  .bar, .brand, .fold, nav, nav a, .socials, .toggle {
+    display: flex;
+    align-items: center;
+  }
+  .bar {
+    margin: auto;
+    padding: 0 clamp(1rem,3.2vw,4rem);
+    max-width: 110rem;
+    min-height: calc(var(--header) - 3px);
+    gap: clamp(1.5rem,3.5vw,4rem);
+  }
+  .brand { gap: .4rem; font: 400 clamp(1.2rem,1.65vw,1.85rem)/1 var(--roman); }
+  .brand span { -webkit-text-stroke: .028em; }
+  .brand img { width: clamp(46px,4.1vw,58px); transition: transform var(--press); }
+  .fold { flex: 1; justify-content: space-between; gap: 1.2rem; }
+  nav { flex: 1; justify-content: space-evenly; gap: clamp(.75rem,1.4vw,1.7rem); }
+  nav a {
+    font-size: clamp(1.04rem,1.36vw,1.36rem);
+    gap: .38em;
+    white-space: nowrap;
+    min-height: 48px;
+    -webkit-text-stroke: .026em;
+    transition: transform var(--press), color var(--press), background-color var(--press);
+  }
+  nav a:not(.press), .brand { border-radius: 10px; }
+  nav a :global(svg) { width: clamp(27px,2.3vw,36px); }
+  nav a[aria-current="location"] { color: var(--ocean); text-decoration: underline wavy 2px; text-underline-offset: 6px; }
+  nav a[aria-current="page"] { background: var(--apricot); }
+  .press { padding: 0 1rem; margin-bottom: 4px; }
+  .socials { color: #806450; gap: clamp(.75rem,1.2vw,1.3rem); }
+  .socials a { min-width: 44px; min-height: 44px; display: grid; place-items: center; color: var(--bark); }
+  .socials :global(svg) { width: clamp(21px,1.65vw,26px); }
+  .toggle { display: none; }
+  @media (hover:hover) {
+    nav a:hover, .socials a:hover { transform: translateY(-2px) scale(1.035); color: var(--ocean); }
+    .brand:hover img { transform: rotate(-8deg); }
+  }
+  nav a:active { transform: translateY(2px); }
+  @media (min-width:68.001rem) and (max-width:77rem) {
+    .brand span { display: none; }
+    .bar { gap: 1rem; padding-inline: 1.5rem; }
+  }
+  @media (max-width:68rem) {
+    .bar { justify-content: space-between; }
+    .brand { font-size: 1.38rem; }
+    .toggle { display: flex; width: 48px; height: 45px; padding: 6px; border-radius: 14px; }
+    .toggle[aria-expanded="false"] :global(svg:nth-child(2)),
+    .toggle[aria-expanded="true"] :global(svg:first-child),
+    .toggle[aria-expanded="false"] ~ .fold { display: none; }
+    .fold {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--cream);
+      border-bottom: 3px solid var(--bark);
+      flex-direction: column;
+      padding: 1.2rem;
+      max-height: calc(100dvh - var(--header));
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    nav { flex-direction: column; align-items: stretch; gap: .5rem; }
+    nav a { font-size: 1.28rem; gap: .85rem; }
+    nav a.press { justify-content: center; }
+    nav a :global(svg) { width: 34px; }
+    .socials { gap: 1.6rem; }
+    .socials :global(svg) { width: 26px; }
+    @media (scripting: none) {
+      header { position: static; }
+      .bar { flex-direction: column; padding-block: 12px; gap: 0; }
+      .toggle { display: none; }
+      .toggle[aria-expanded="false"] ~ .fold { display: flex; position: static; border: none; max-height: none; }
+    }
+  }
+</style>

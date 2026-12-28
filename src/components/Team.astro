@@ -1,0 +1,87 @@
+---
+import BrandIcon from './BrandIcon.astro';
+import Heading from './Heading.astro';
+import { team } from '../data/team';
+---
+<section id="meet-the-team" aria-labelledby="team-title" tabindex="-1">
+  <div id="team-title"><Heading>Meet the Team</Heading></div>
+  <div class="album">
+    <svg class="string" aria-hidden="true" viewBox="0 0 1400 200" preserveAspectRatio="none">
+      <path stroke="#805832" stroke-width="4" fill="none" d="M-2 30Q709 135 1402 25"/>
+    </svg>
+    <ul>
+      {team.map(({ name, role, description, portrait, focus, ratio, tilt, zoom, linkedin, github }) => (
+        <li>
+          <div class="frame" style={`--tilt:${tilt};--ratio:${ratio};--focus:${focus};--zoom:${zoom}`}>
+            <div class="window">
+              <img src={`/portraits/${portrait}-320.webp`} alt={name} loading="lazy" decoding="async"
+                srcset={`/portraits/${portrait}-320.webp 1x, /portraits/${portrait}-640.webp 2x`}/>
+            </div>
+          </div>
+          <div class="person">
+            <h3>{name}</h3>
+            <p>{role}</p>
+            <p class="bio">{description}</p>
+            <div class="flex gap-3 justify-center">
+              <a href={linkedin} class="press" aria-label={`${name} on LinkedIn`}><BrandIcon name="LinkedIn"/></a>
+              {github && <a href={github} class="press" aria-label={`${name} on GitHub`}><BrandIcon name="GitHub"/></a>}
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  section { padding: var(--room) 0 calc(var(--room) + 2rem); text-align: center; overflow: clip; }
+  .album { position: relative; margin-top: 1.75rem; }
+  .string { position: absolute; left: 0; width: 100%; height: 12.5rem; }
+  ul {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: start; column-gap: 2.7%;
+    row-gap: 3.3rem; width: min(94%, 86rem); margin: auto; position: relative;
+  }
+  li { width: 17.8%; margin-top: 2.6rem; }
+  li:nth-child(even) { margin-top: 4.65rem; }
+  li:nth-child(3) { margin-top: 5.15rem; }
+  .frame {
+    margin: auto auto 1.9rem; padding: .48rem; width: 90%;
+    background: #ffd885; border: var(--edge) solid var(--bark);
+    border-radius: 23px 17px 25px 19px;
+    box-shadow: 0 5px 0 var(--bark);
+    transform: rotate(var(--tilt));
+  }
+  .frame::before {
+    position: absolute; z-index: 1; top: -1.15rem; left: calc(50% - .65rem);
+    background: var(--apricot); border: 3px solid var(--bark); border-radius: 45%;
+    box-shadow: inset -4px -4px #c95b39; content: ""; width: 1.3rem; height: 1.55rem;
+  }
+  li:nth-child(even) .frame { background: #9bdab7; width: 96%; }
+  .window { overflow: hidden; border-radius: 14px 10px 17px 13px; aspect-ratio: var(--ratio); border: 2px solid var(--bark); }
+  img { width: 100%; height: 100%; object-fit: cover; object-position: var(--focus); transform: scale(var(--zoom)); transform-origin: var(--focus); }
+  h3 { font-size: clamp(1.07rem, 1.4vw, 1.35rem); -webkit-text-stroke: .018em; }
+  .person p { margin: .5rem auto; font-size: clamp(1.07rem, 1.35vw, 1.26rem); line-height: 1.28; }
+  .person .bio { color: var(--plum); margin-bottom: .9rem; }
+  .press { display: grid; place-items: center; width: 46px; height: 44px; border-radius: 13px; }
+  @media(max-width: 72rem) {
+    .string { display: none; }
+    .album { margin-top: 4rem; }
+    ul { column-gap: 5%; }
+    li { width: min(29%, 14rem); }
+    li, li:nth-child(3), li:nth-child(even) { margin-top: 0; }
+    li:nth-child(2) { margin-top: 2rem; }
+  }
+  @media(max-width: 46rem) {
+    li { width: min(43%, 14rem); }
+  }
+  @media(max-width: 34rem) {
+    .album { margin-top: 3.25rem; }
+    ul { width: min(90%, 25rem); row-gap: 2.6rem; }
+    li { width: 100%; display: flex; align-items: center; gap: 6%; }
+    li:nth-child(even) { flex-direction: row-reverse; }
+    li:nth-child(2) { margin: 0; }
+    .frame, li:nth-child(even) .frame { margin: 0; width: 43%; padding: .32rem; }
+    .person { flex: 1; }
+    h3 { font-size: 1.03rem; }
+    .person p { font-size: 1rem; overflow-wrap: anywhere; }
+  }
+</style>

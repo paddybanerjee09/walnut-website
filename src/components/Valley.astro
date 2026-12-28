@@ -1,0 +1,41 @@
+---
+const pines = [[60,260,2],[142,303,1.6],[220,320,1.45],[287,333,1.1],[345,370,.96],[428,358,.69],[510,363,.7],[543,380,.47],[583,384,.46],[945,349,.55],[991,328,.8],[1047,319,.92],[1240,288,1.24],[1318,233,1.69],[1406,226,2.06]];
+---
+<svg viewBox="0 0 1440 550" preserveAspectRatio="none" aria-hidden="true" class="valley">
+  <!-- Blue ridges and a sunlit pass -->
+  <path fill="#c1edee" d="M0 222L187 134Q242 98 337 196Q425 282 461 264T592 216L701 278Q734 298 801 246T940 221L1085 139L1217 168L1440 55V550H0Z"/>
+  <path fill="#76c8d8" d="M0 120L165 70Q185 60 207 84L414 259Q455 274 531 251T663 287L777 310L921 228L993 232Q1116 162 1156 84Q1182 42 1224 107L1390 235L1440 211V550H0Z"/>
+  <path fill="#a1deda" d="M1139 113Q1177 47 1198 80L1308 173L1239 149L1217 171L1185 106L1157 133Z M153 75Q183 45 229 102L278 145L218 124L168 162L193 108Z"/>
+  <path fill="#50afbb" d="M0 55Q69 36 135 160L227 238L451 305Q491 330 534 313Q637 272 685 311T800 309L875 267L917 278L1017 223L1117 268L1278 127Q1309 75 1440 28V550H0Z"/>
+  <path fill="#399b99" d="M0 202C181 127 189 331 391 321S625 360 733 353C875 344 1105 234 1260 245L1440 104V550H0Z"/>
+  <path fill="#8bc961" d="M0 195Q152 225 351 323T750 368Q875 348 1006 305T1240 230L1440 201V550H0Z"/>
+  <path fill="#63ae55" d="M0 310C172 284 313 332 466 345S596 377 726 373Q824 372 938 341T1131 327L1440 256V550H0Z"/>
+  <path fill="#ffdf8e" d="M704 550Q517 467 721 425T720 361Q932 395 802 427T901 550Z"/>
+  <!-- A tiny watchtower on the far bank -->
+  <g transform="translate(1161 178) rotate(4)" stroke="#614638" stroke-width="3.4" stroke-linejoin="round">
+    <path fill="#ffe0a2" d="M-51 92L-49 11H-7L-4 96M-21 89L-21-11H34L37 90"/>
+    <path fill="#c78044" stroke="none" d="M18-5H33L35 92L9 86Z M-33 17H-23V90L-38 88Z"/>
+    <path fill="#ce5545" d="M-59 15L-32-28L-8 17ZM-35-8L7-78L47-10Q3-3-35-8Z"/>
+    <path fill="#ff9650" stroke="none" d="M5-71L-29-9L-7-13Z"/>
+    <path d="M7-76v-35M-31-24v-19"/>
+    <path d="M8-111q20 10 40 1q-8 20-40 17Z" fill="#db4961"/>
+    <path d="M-3 27V15Q1 3 6 15V27Z M-4 89V65Q5 46 15 65V89Z M-40 41v-9q4-8 7 0v9Z" fill="#503e37"/>
+    <path d="M19 37h8M-12 44h7M21 68h6M-41 55h4" stroke="#ae6134"/>
+  </g>
+  <use href="#bush" transform="translate(1030 296) scale(.92 .55)" color="#94c64c"/>
+  {pines.map(([x,y,s],i) => <use href="#fir" transform={`translate(${x} ${y}) scale(${s})`} color={i%2 ? '#288568' : '#1b7162'}/>)}
+  <path fill="#c4d94f" d="M0 237Q150 218 273 331Q357 365 443 381L718 550H0Z M960 550Q1074 390 1150 358Q1229 315 1440 263V550Z"/>
+  <path fill="#80bf42" d="M0 237Q150 258 236 324T435 411Q581 427 714 550H0Z M906 550C1033 421 1113 441 1164 380Q1273 288 1440 279V550Z"/>
+  <g fill="#fff3ae">
+    {[[460,430],[491,424],[368,381],[389,397],[520,475],[1001,491],[1079,454],[1129,411],[1223,361],[1182,365]].map(([x,y]) => <ellipse cx={x} cy={y} rx="6" ry="3" />)}
+  </g>
+  <path d="M264 365Q424 401 544 476M1081 427Q1232 361 1372 328" stroke="#6b402b" stroke-width="13" fill="none"/>
+  <path d="M264 362Q424 398 544 473M1081 424Q1232 358 1372 325" stroke="#edac54" stroke-width="6" fill="none"/>
+  {[[338,390,-6],[434,424,4],[532,474,-3],[1108,415,-7],[1194,381,4],[1288,355,9]].map(([x,y,r]) =>
+    <path transform={`translate(${x} ${y}) rotate(${r})`} d="M-8 32V-21Q-6-29 8-24L7 32Z" fill="#c98037" stroke="#674229" stroke-width="3.5"/>)}
+</svg>
+<style>
+  .valley { position: absolute; bottom: 0; width: 100%; height: 68%; }
+  @media (max-aspect-ratio: 6/5) { .valley { height: 55%; width: 120%; left: -10%; } }
+  @media (max-width: 680px) { .valley { height: 36%; width: 135%; left: -19%; } }
+</style>

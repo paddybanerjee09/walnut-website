@@ -1,0 +1,77 @@
+---
+/** Hidden vector definitions shared by the meadow, overhanging branches and section edges. */
+---
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <defs>
+    <g id="leaf" stroke="#124c39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 0Q-9-39 49-43Q47 1 0 0Z" fill="currentColor"/>
+      <path d="M1-1Q8-13 39-36Q24-13 1-1" stroke="none" fill="#f4f49c" opacity=".48"/>
+      <path d="M-3 3Q8-10 32-27M14-13l2-11" fill="none" stroke-width="2.4"/>
+    </g>
+    <g id="sprout">
+      <use href="#leaf" transform="rotate(-45) scale(.92)" color="#6db944"/>
+      <use href="#leaf" transform="rotate(20) scale(.8)" color="#a3d749"/>
+      <use href="#leaf" transform="scale(-.75 .75) rotate(15)" color="#39ab64"/>
+    </g>
+    <g id="bud">
+      <path d="M0 0Q-19 2-20-13T-6-21Q-9-39 2-42T14-20Q25-29 29-18T18-1L0 0" fill="currentColor"/>
+    </g>
+    <g id="bush">
+      <path d="M-10 50C-33 17-22-7 2-4C-4-47 38-76 70-44C97-101 164-106 170-52C207-73 238-44 225-14Q276-24 253 51Z" fill="currentColor"/>
+      <path d="M15-10q11-27 34-21M92-43q13-23 33-20" stroke="#efee79" opacity=".4" fill="none" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="acorn" stroke="#4f3020" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M0-14Q6-30-7-36" fill="none" stroke-width="7"/>
+      <path d="M-23 0Q-27 28-3 38L1 44 5 38Q28 28 23 0" fill="#f9ac49"/>
+      <path d="M22 4Q19 36-4 35Q9 29 8 4" fill="#d87532" stroke="none"/>
+      <path d="M-13 11l2 8" stroke="#ffe6a1" stroke-width="6"/>
+      <path d="M-26 4Q-30-15-3-19Q27-18 27 4Q25 10 0 8T-26 4Z" fill="#aa5931"/>
+      <path d="M-16-5l4-2m6 5 3-2m10 0 4 2" stroke-width="3"/>
+    </g>
+    <g id="flower">
+      {[0,72,144,216,288].map(angle => <ellipse cy="-12" rx="7.3" ry="10" fill="currentColor" transform={`rotate(${angle})`}/>)}
+      <circle r="7.5" fill="#f9bd3e"/>
+    </g>
+    <g id="shroom" stroke="#462c28" stroke-width="4" stroke-linejoin="round">
+      <path d="M-16 0Q-11 28-22 56Q1 68 24 56Q13 30 17 0" fill="#ffe3a8"/>
+      <path d="M-14 34Q-2 32 17 41L16 18H-14" fill="#dc945b" stroke="none"/>
+      <path d="M-50 12C-54-9-24-44-1-46C27-48 56-5 50 12Q47 25 1 24T-50 12Z" fill="#e55045"/>
+      <path d="M-47 12Q5 26 45-6Q61 26 1 22Q-41 22-47 12" fill="#bc3946" stroke="none"/>
+      <g fill="#fff2bf" stroke="none">
+        <ellipse cx="-25" cy="-14" rx="12" ry="8" transform="rotate(-36 -25 -14)"/>
+        <ellipse cx="9" cy="-31" rx="9" ry="6" transform="rotate(22 9 -31)"/>
+        <circle cx="24" cy="-5" r="9"/><circle cy="5" r="6"/>
+      </g>
+    </g>
+    <g id="cloud">
+      <path d="M0 76Q2 59 35 59Q42 31 83 39C94-12 160-6 171 34Q206 19 224 57Q264 55 278 75Q287 90 149 91T0 76" fill="#fff9e6"/>
+      <path d="M2 78q21-8 48-5q12-20 41-10q40-34 77-4q40-10 45 12q59-7 66 6q-3 14-130 14T2 78" fill="#d2f3f2"/>
+    </g>
+    <g id="fir">
+      <path d="M0-105Q-6-81-18-63L-10-65Q-17-44-28-33L-16-35L-33-5Q-1 5 30-5L13-37L26-33Q13-54 10-66L17-63Z" fill="currentColor"/>
+      <path d="M0-103L-18-63L-10-65L-28-33L-16-35L-33-5L-2-13L-9-20L3-39L-3-39L4-63Z" fill="#d2f89a" opacity=".2"/>
+    </g>
+    <path id="spark" fill="#fff8ae" stroke="#955727" stroke-width="2" d="M0-22C2-5 7-1 16 0C5 2 2 6 0 22C-2 7-7 2-16 0Q-2-3 0-22Z"/>
+    <g id="branch">
+      <use href="#bush" transform="translate(155 21) rotate(173) scale(1.1)" color="#4ca949"/>
+      <use href="#bush" transform="translate(410 0) rotate(165) scale(1.2 .92)" color="#67b83f"/>
+      <use href="#bush" transform="translate(217 112) rotate(157) scale(1.2 1)" color="#279456"/>
+      <path d="M-10 310Q15 160 151 114Q247 111 291 50Q210 85 158 81Q138 58 146 22L133 18Q118 51 124 86L61 106L86-20H-20Z" fill="#8e4c30" stroke="#4b2d21" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M-3 176Q58 96 161 93L135 106Q49 117-3 236" fill="#c5773f"/>
+      <path d="M-20 134Q30 138 64 71L66 86L124 55L136-1H-20" fill="#64382c"/>
+      <path d="M177 99q30 34 29 69" stroke="#49351f" stroke-width="6" fill="none"/>
+      <use href="#acorn" transform="translate(206 177) rotate(-12) scale(.8)"/>
+      <use href="#leaf" transform="translate(201 147) rotate(20) scale(1.05)" color="#8ec83f"/>
+      <use href="#leaf" transform="translate(194 134) rotate(148) scale(.83)" color="#63ad39"/>
+      <use href="#bush" transform="translate(266 -6) rotate(169) scale(1.12 .95)" color="#166642"/>
+      <use href="#bush" transform="translate(39 75) rotate(121) scale(.93 1.25)" color="#136044"/>
+      <use href="#sprout" transform="translate(90 95) rotate(155) scale(1.13)"/>
+      <use href="#sprout" transform="translate(281 50) rotate(135) scale(1.19)"/>
+      <use href="#leaf" transform="translate(346 32) rotate(71) scale(1.15)" color="#a4d349"/>
+      <use href="#leaf" transform="translate(27 236) rotate(54) scale(1.3)" color="#50bb60"/>
+      <use href="#leaf" transform="translate(87 32) rotate(77) scale(1.1)" color="#4fba52"/>
+      <use href="#leaf" transform="translate(245 -10) rotate(138) scale(1.33)" color="#3aa357"/>
+      <use href="#leaf" transform="translate(182 3) rotate(147) scale(.97)" color="#6cbe3e"/>
+    </g>
+  </defs>
+</svg>
