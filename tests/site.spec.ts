@@ -102,6 +102,17 @@ for (const route of ['/', '/game/']) {
   });
 }
 
+test('the missing-page screen offers both routes on phones and desktop', async ({ page }) => {
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('/404.html');
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Back home' })).toHaveAttribute('href', '/');
+    await expect(page.getByRole('link', { name: 'Game' })).toHaveAttribute('href', '/game/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
 test('home sections and profile assignments match the supplied records', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main h2')).toHaveText(sections.map(([, label]) => label));
