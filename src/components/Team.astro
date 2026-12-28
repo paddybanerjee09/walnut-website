@@ -2,6 +2,7 @@
 import BrandIcon from './BrandIcon.astro';
 import Heading from './Heading.astro';
 import { team } from '../data/team';
+import { newTab } from '../links';
 ---
 <section id="meet-the-team" aria-labelledby="team-title" tabindex="-1">
   <div id="team-title"><Heading>Meet the Team</Heading></div>
@@ -23,8 +24,8 @@ import { team } from '../data/team';
             <p>{role}</p>
             <p class="bio">{description}</p>
             <div class="flex gap-3 justify-center">
-              <a href={linkedin} class="press" aria-label={`${name} on LinkedIn`}><BrandIcon name="LinkedIn"/></a>
-              {github && <a href={github} class="press" aria-label={`${name} on GitHub`}><BrandIcon name="GitHub"/></a>}
+              <a href={linkedin} {...newTab} class="press" aria-label={`${name} on LinkedIn`}><BrandIcon name="LinkedIn"/></a>
+              {github && <a href={github} {...newTab} class="press" aria-label={`${name} on GitHub`}><BrandIcon name="GitHub"/></a>}
             </div>
           </div>
         </li>
