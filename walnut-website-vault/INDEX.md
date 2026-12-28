@@ -18,3 +18,4 @@ See [standing instructions](../AGENTS.md) and [design guidance](../UIUX_GUIDELIN
 
 - [Navigation and metadata](features/navigation-20261228-0404-01.md) covers both routes, menu focus and inactive social icons.
 - [Game](features/gate-20261228-0404-01.md) covers hints, success and replay.
+- [Home](features/home-20261228-0406-01.md) covers the opening, learning journey and contact.
