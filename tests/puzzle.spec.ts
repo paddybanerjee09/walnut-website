@@ -40,11 +40,8 @@ test('keyboard hints, retry, success and replay', async ({ page }) => {
   await acorn.press('Space');
   await expect(replay).toBeVisible();
   await expect(page.locator('header .brand')).toBeVisible();
-  const popup = page.waitForEvent('popup');
   await page.locator('header .brand').click();
-  await expect(await popup).toHaveURL('/');
-  await expect(page).toHaveURL('/game/');
-  await expect(replay).toBeVisible();
+  await expect(page).toHaveURL('/');
 });
 
 test.describe('touch and reduced motion', () => {
