@@ -34,11 +34,13 @@ test.describe('200% reflow', () => {
     await checkWidth(page);
     const menu = page.getByRole('button', { name: /menu/i });
     if (await menu.isVisible()) await menu.click();
+    const popup = page.waitForEvent('popup');
     await page.locator('#main-nav a[href="/game/"]').click();
-    await expect(page).toHaveURL('/game/');
-    await checkWidth(page);
-    await page.getByRole('button', { name: /acorn/i }).click();
-    await expect(page.getByRole('button', { name: /play again|reset|replay/i })).toBeVisible();
+    const game = await popup;
+    await expect(game).toHaveURL('/game/');
+    await checkWidth(game);
+    await game.getByRole('button', { name: /acorn/i }).click();
+    await expect(game.getByRole('button', { name: /play again|reset|replay/i })).toBeVisible();
   });
 });
 

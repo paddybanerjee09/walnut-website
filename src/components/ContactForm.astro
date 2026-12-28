@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import { appTarget } from '../links';
 interface Props { recipient: string }
 const { recipient } = Astro.props;
 ---
@@ -25,7 +26,7 @@ const { recipient } = Astro.props;
   <button class="press" type="submit"><Icon name="letter"/><span>Send message</span></button>
   <div class="feedback" role="status" aria-atomic="true">
     <span></span>
-    <a hidden href={`mailto:${recipient}`}>Open in email app</a>
+    <a hidden href={`mailto:${recipient}`} {...appTarget}>Open in email app</a>
   </div>
 </form>
 <script>

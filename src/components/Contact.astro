@@ -2,6 +2,7 @@
 import Icon from './Icon.astro';
 import ContactForm from './ContactForm.astro';
 import { contacts } from '../data/contact';
+import { appTarget, newTab } from '../links';
 const fields = [
   { label: 'Email', icon: 'letter', value: contacts.email, href: contacts.email && 'mailto:' + contacts.email },
   { label: 'Phone', icon: 'phone', value: contacts.phone, href: contacts.phone && 'tel:+1' + contacts.phone.replaceAll('-', '') },
@@ -45,14 +46,14 @@ const fields = [
         {fields.map(({ label, icon, value, href }) =>
           <div>
             <dt><Icon name={icon}/>{label}</dt>
-            <dd>{href ? <a href={href}>{value}</a> : 'To be added'}</dd>
+            <dd>{href ? <a href={href} {...appTarget}>{value}</a> : 'To be added'}</dd>
           </div>
         )}
       </dl>
     </div>
     {contacts.email && <ContactForm recipient={contacts.email} />}
   </div>
-  <a class="press top" href="#main" aria-label="Back to top"><Icon name="up"/></a>
+  <a class="press top" href="#main" {...newTab} aria-label="Back to top"><Icon name="up"/></a>
 </section>
 <style>
   section { color: var(--cream); background: var(--moss); padding: clamp(2rem,4vw,5rem) var(--space) 2.2rem; position: relative; }
