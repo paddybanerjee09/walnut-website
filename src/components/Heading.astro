@@ -1,0 +1,17 @@
+---
+interface Props { light?: boolean }
+const { light } = Astro.props;
+---
+<div class:list={['chapter', { light }]}>
+  <svg viewBox="0 0 60 54" aria-hidden="true"><use href="#sprout" transform="translate(53 40) rotate(-53) scale(.58)"/></svg>
+  <h2><slot /></h2>
+  <svg viewBox="0 0 60 54" aria-hidden="true"><use href="#sprout" transform="translate(53 40) rotate(-53) scale(.58)"/></svg>
+</div>
+<style>
+  .chapter { display: flex; align-items: center; justify-content: center; gap: .7rem; }
+  .chapter svg { width: clamp(2rem,4vw,4rem); flex-shrink: 0; overflow: visible; }
+  svg:last-child { transform: scaleX(-1); }
+  .light h2 { color: var(--cream); }
+  @media(max-width: 33rem) { .chapter { gap: .3rem; } .chapter svg { width: 1.4rem; } }
+  @media(max-width: 23rem) { .chapter svg { display: none; } }
+</style>

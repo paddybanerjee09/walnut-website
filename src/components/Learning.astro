@@ -1,0 +1,76 @@
+---
+import Heading from './Heading.astro';
+import Vignette from './Vignette.astro';
+const subjects = [
+  {
+    title: 'Logic', art: 'logic',
+    prompt: 'Sun, leaf, sun… what comes next?',
+    text: 'Among Greek-inspired ruins, imagine sorting tiles, guessing the rule and testing which piece belongs in the gap.',
+  },
+  {
+    title: 'Linguistics', art: 'linguistics',
+    prompt: 'Why do two words start with the same signs?',
+    text: 'In a fantasy land inspired by ancient Egypt, you might compare symbols and word order in a made-up script to trace what words mean and where they came from.',
+  },
+  {
+    title: 'Expression', art: 'expression',
+    prompt: 'What would a worried cloud sound like?',
+    text: 'We’re imagining a world where the weather mirrors feelings. Could you name the worry, hear a friend’s side of a quarrel and paint or play a tune to help you both settle?',
+  },
+] as const;
+---
+<section id="about-walnut" tabindex="-1" aria-labelledby="about-title">
+  <div id="about-title"><Heading>About Walnut</Heading></div>
+  <p class="intro">
+    Walnut is a 2D educational RPG for children. We’re building it in Godot as part of the
+    <strong>Flowboat Startup Incubator</strong>. From maths to music, children use reasoning, language
+    and expression every day. We want to turn that practice into a chance to explore, solve puzzles and make discoveries.
+  </p>
+  <div class="trail">
+    <svg class="track" aria-hidden="true" viewBox="0 0 1200 210" preserveAspectRatio="none">
+      <path d="M-6 140C180-180 411 338 623 140S952 16 1200 128" fill="none" stroke="#c08f54" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 14"/>
+    </svg>
+    {subjects.map(({ title, art, prompt, text }) =>
+      <div class="stop">
+        <Vignette scene={art} class="picture" />
+        <div class="lesson">
+          <h3>{title}</h3>
+          <p class="question">{prompt}</p>
+          <p>{text}</p>
+        </div>
+      </div>
+    )}
+  </div>
+</section>
+<style>
+  section {
+    position: relative;
+    padding: var(--room) var(--space) calc(var(--room) + 2rem);
+    text-align: center;
+    border-top: 4px solid var(--moss);
+  }
+  .intro { font-size: clamp(1.3rem, 1.7vw, 1.65rem); margin: 1.5rem auto 0; max-width: 38em; }
+  strong, .question { color: var(--ocean); font-weight: 400; -webkit-text-stroke: .018em; }
+  .trail { position: relative; display: flex; gap: clamp(2rem,5vw,6rem); max-width: 80rem; margin: 3rem auto 0; }
+  .track { width: 100%; position: absolute; top: 4%; height: 36%; }
+  .stop { flex: 1; position: relative; }
+  .stop:nth-child(3) { margin-top: 3.8rem; }
+  .stop :global(.picture) { width: min(100%,22rem); margin: auto; }
+  h3 { margin: 1.35rem 0 .8rem; }
+  .question { margin-bottom: .5rem; font-size: 1.09em; line-height: 1.3; text-wrap: balance; }
+  .lesson p:last-child { font-size: .96em; }
+  @media (max-width: 60rem) {
+    .track { display:none; }
+    .trail { flex-direction: column; gap: 3rem; }
+    .stop { display: flex; align-items: center; gap: 2rem; text-align: left; }
+    .stop:nth-child(3) { margin: 0; flex-direction: row-reverse; }
+    .stop :global(.picture) { flex: none; width: 39%; }
+    h3 { margin-top: 0; }
+  }
+  @media (max-width: 38rem) {
+    .stop, .stop:nth-child(3) { display: block; text-align: center; max-width: 24rem; margin-inline: auto; }
+    .stop :global(.picture) { width: 85%; }
+    h3 { margin-top: 1.25rem; }
+    .intro { font-size: 1.2rem; }
+  }
+</style>

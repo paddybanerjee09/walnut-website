@@ -1,0 +1,153 @@
+---
+interface Props {
+  scene: 'logic' | 'linguistics' | 'expression';
+  class?: string;
+}
+
+const { scene, class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 320 200"
+  aria-hidden="true"
+  focusable="false"
+  fill="none"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  stroke-width="3.5"
+>
+  {scene === 'logic' && (
+    <g stroke="#244952">
+      {/* Weathered limestone and a broken column beside the Ionic capital. */}
+      <path fill="#99d9ce" stroke="none" d="M41 143Q5 61 85 52C128 7 170 46 192 39C248 22 298 93 269 137Z" />
+      <path fill="#f7dda5" d="M73 51L118 53L121 139H68ZM174 65L188 61L201 71L213 55L228 61L231 148H171Z"/>
+      <path fill="#c58c67" stroke="none" d="M75 55H116L119 135H104L106 72Q95 66 74 67ZM212 66L226 63L229 130H215Z"/>
+      <path stroke="#b3855f" stroke-width="4" d="M82 76L80 119M94 76L93 93M185 83L184 125M199 90V115"/>
+      <path fill="#ffedbb" d="M64 48Q64 42 69 42H123Q129 47 124 59Q94 61 66 57Z"/>
+      <path fill="#f6d6a2" d="M52 34L139 35L128 48L72 47C78 62 52 65 50 49Z"/>
+      <path fill="#ffedbb" d="M119 35C109 46 114 61 127 60C146 58 145 29 126 31H65C44 28 41 58 60 59C76 59 75 38 63 40C54 40 55 52 62 50"/>
+      <path stroke-width="3" d="M125 50C133 53 135 39 125 40Q117 41 118 49"/>
+      <path fill="#fff1c5" d="M53 18Q87 16 116 19L120 25L132 20L148 33L143 39Q95 33 47 35L45 22Z"/>
+      <path fill="#fff3cd" stroke-width="3" d="M174 65L188 61L201 71L213 55L228 61L214 68L203 82L190 72L174 75Z"/>
+      <path stroke="#b27e57" stroke-width="2.5" d="M62 26H89M102 27H106M221 80L216 86L221 88L213 95"/>
+
+      {/* Ivy winds over the ledge. */}
+      <g stroke="#165448">
+        <path stroke-width="4" d="M71 18C116 3 139 42 136 69Q134 92 114 86"/>
+        <path fill="#9dce5f" d="M102 19Q89 0 65 13Q78 32 102 19ZM134 48Q108 48 108 28Q128 27 134 48Z"/>
+        <path fill="#37b899" d="M120 28Q124 5 148 10Q143 31 120 28ZM136 62Q142 40 163 46Q159 66 136 62ZM134 76Q119 80 112 60Q129 54 134 76Z"/>
+        <path stroke-width="2" d="M120 28L135 18M132 47L118 36M137 61L151 52"/>
+        <path fill="#37b899" d="M49 142Q11 112 30 103Q24 79 57 95Q67 87 68 135Q94 114 138 132Q159 89 175 109Q189 94 213 121Q242 82 253 110Q276 85 276 116Q305 120 269 152Z"/>
+        <path fill="#9dce5f" d="M51 138Q7 128 20 117Q38 111 51 138ZM246 135Q266 100 294 107Q283 134 246 135Z"/>
+      </g>
+      <path fill="#7bb04e" d="M38 138Q84 126 163 138Q216 120 272 138Q311 150 270 164Q206 175 147 170Q38 177 26 154Q22 145 38 138Z"/>
+      <path fill="#265344" stroke="none" d="M42 161Q100 142 135 155Q234 141 276 157Q283 166 257 170Q168 181 69 172Z"/>
+
+      {/* Sun, leaf, sun. Each small slab has its own lean and bevel. */}
+      {['translate(58 106) rotate(-8 32 30)', 'translate(126 112) rotate(2 32 30)', 'translate(195 105) rotate(8 32 30)'].map((transform, index) => (
+        <g transform={transform} stroke="#593f39">
+          <path fill="#b77956" d="M1 13Q0 3 11 2L56 3L64 10V53Q63 65 56 65L11 66Q0 66 0 55Z"/>
+          <path fill="#ffecc1" d="M1 9Q2 2 9 1L54 1Q61 1 62 8L61 50Q59 58 53 58L8 57Q-1 56 0 49Z"/>
+          <path stroke="#fff9dd" stroke-width="4" d="M7 19L8 9L30 8"/>
+          {index === 1 ? (
+            <g stroke="#184b45" stroke-width="3">
+              <path fill="#37b899" d="M18 42C7 18 32 14 46 12Q50 49 18 42Z"/>
+              <path d="M13 48L37 24M25 36L25 28M29 32L36 32"/>
+            </g>
+          ) : (
+            <g stroke="#883f2b" stroke-width="2.8">
+              <path fill="#fa9251" d="M31 8L36 18L47 14L43 24L53 29L43 34L47 45L36 41L31 51L26 41L15 45L19 34L9 29L19 24L15 14L26 18Z"/>
+              <circle fill="#f8db77" cx="31" cy="29" r="9"/>
+            </g>
+          )}
+        </g>
+      ))}
+      <path fill="#81b95d" stroke="#21534a" d="M51 169Q28 167 25 155Q37 150 47 159Q45 149 52 146Q64 150 59 165ZM249 170Q244 156 252 151Q261 151 259 160Q267 151 278 156Q274 168 249 170Z"/>
+      <path stroke="#b49564" d="M59 185L73 184M87 184H90M224 185L247 183"/>
+      <path fill="#f8db77" stroke="#875631" stroke-width="2.5" d="M263 42Q263 53 275 56Q263 57 262 69Q260 58 250 56Q261 53 263 42ZM28 56L31 63L37 65L31 68L28 75L25 68L19 65L25 63Z"/>
+    </g>
+  )}
+
+  {scene === 'linguistics' && (
+    <g stroke="#703e32">
+      {/* Sandstone in late afternoon light. */}
+      <circle cx="112" cy="66" r="47" fill="#f8db77" stroke="none"/>
+      <path stroke="#fa9251" stroke-width="6" d="M51 67L34 69M57 45L46 41M71 27L65 19M95 14L93 8"/>
+      <path fill="#eab070" d="M56 104L98 58Q102 55 106 59L163 122Z"/>
+      <path fill="#c67451" d="M101 58L128 121L167 123L105 58Z"/>
+      <path fill="#ffcf79" d="M97 128L186 18Q191 10 197 18L283 128L249 146Z"/>
+      <path fill="#c66c49" d="M191 15L244 138L285 128L197 18Q194 14 191 15Z"/>
+      <path stroke="#b3704a" stroke-width="3" d="M166 52L207 54M181 54L174 67M195 67H212M139 79L159 80M170 81L168 89M198 91L220 91M228 108L216 108M64 94L91 94M82 94L75 103"/>
+      <path fill="#f8db77" d="M169 39L186 18Q191 10 197 18L214 40L201 45Z"/>
+      <path fill="#fa9251" stroke-width="2.5" d="M191 15L201 45L214 40L197 18Q194 14 191 15Z"/>
+      <path stroke="#fff3bf" stroke-width="4" d="M151 69L170 46M175 34L186 21M76 87L85 77"/>
+      <path fill="#f4ba68" d="M28 134Q87 119 131 136Q197 132 237 116Q264 108 293 132Q304 146 285 155Q301 165 267 173Q206 184 146 175Q68 184 28 168Q16 161 35 154Q8 145 28 134Z"/>
+      <path fill="#bd6a49" stroke="none" d="M60 153Q108 142 159 153Q198 136 267 138Q291 151 239 158Q220 174 176 168Q104 179 60 159Z"/>
+
+      {/* The ends curl in opposite directions. */}
+      <g transform="rotate(-9 130 129)">
+        <path fill="#e9a45c" d="M59 75L208 76Q230 75 229 101L203 103L186 158L68 161Q46 157 51 135Z"/>
+        <path fill="#fff0b8" d="M60 75Q142 81 208 76Q191 81 196 102L201 121L198 128L203 132L206 148Q218 148 220 137Q224 165 201 166L88 170Q73 168 75 153L76 113Q73 108 76 106Q85 78 60 75Z"/>
+        <path fill="#e4a65e" d="M203 145Q195 153 207 157Q226 158 220 138Q216 128 203 135L188 135L193 145Z"/>
+        <path fill="#ffe7a1" d="M82 170Q63 170 56 157Q47 142 65 134Q142 140 207 134Q191 138 201 155Q205 159 213 156Q210 166 194 166Z"/>
+        <path fill="#cf8549" d="M54 153Q49 134 69 135Q85 137 85 154Q85 164 79 169Q58 168 54 153Z"/>
+        <path fill="#ffdb90" d="M43 92Q43 72 62 74Q80 75 79 96L78 116L58 115Q43 114 43 92Z"/>
+        <path fill="#cf8549" d="M45 100Q43 79 59 80Q74 81 71 98Q71 108 55 106Z"/>
+        <path d="M59 90Q51 99 63 102L78 103M65 148Q77 151 68 159L57 161"/>
+        <path stroke="#cc8653" stroke-width="2.5" d="M92 88Q128 92 184 88M90 125Q134 128 189 124M91 153Q119 156 139 153M148 153L156 152"/>
+        {/* An invented cluster, repeated twice, with different endings. */}
+        {[0, 50].map(x => (
+          <g transform={`translate(${x} 0)`} stroke="#005a75" stroke-width="3.5">
+            <path d="M94 114Q94 98 101 99C109 99 108 114 101 109L99 106L110 115M116 99L121 104L116 110L121 115"/>
+            <circle stroke="none" fill="#cc4e66" cx="132" cy="104" r="3.5"/>
+            <path stroke="#ab4654" d={x ? 'M128 112L137 112L136 117' : 'M127 116L132 111L137 116'}/>
+          </g>
+        ))}
+      </g>
+      <g stroke="#205341">
+        <path fill="#78be62" d="M249 161Q225 149 228 113Q252 119 257 148Q254 109 284 97Q290 126 266 148Q279 134 299 144Q289 164 249 161Z"/>
+        <path fill="#37b899" d="M252 161Q260 125 291 124Q289 149 252 161Z"/>
+        <path stroke-width="2.5" d="M254 159L279 136M249 155L238 131"/>
+      </g>
+      <path stroke="#ae6a42" d="M55 188L78 190M218 186L243 185M255 183H257M32 144L42 146"/>
+      <path fill="#f8db77" stroke="#875631" stroke-width="2.5" d="M261 39Q262 53 274 55Q263 57 261 69Q258 57 248 55Q259 52 261 39ZM283 29L286 36L292 39L286 42L283 49L280 42L274 39L280 36Z"/>
+    </g>
+  )}
+
+  {scene === 'expression' && (
+    <g stroke="#36495c">
+      {/* A warm break in the weather. */}
+      <path fill="#a9deec" stroke="none" d="M39 122Q36 62 87 61C112-1 242 47 244 92Q298 161 202 156Q106 164 39 122Z"/>
+      <path stroke="#d67c45" stroke-width="6" d="M228 12L227 22M256 19L250 30M279 44L265 49M279 72L267 70M256 96L250 88M200 18L205 29"/>
+      <circle cx="227" cy="60" r="34" fill="#f8db77" stroke="#945037"/>
+      <path stroke="#fff5c3" stroke-width="6" d="M207 49Q213 37 225 37"/>
+      <path fill="#fff5d7" d="M213 95Q213 78 230 76Q241 62 251 77Q260 74 268 85Q291 81 290 95Q251 110 213 95Z"/>
+      <path fill="#b9acce" d="M36 94Q19 80 34 65Q39 61 47 61Q46 45 64 45C80 13 113 21 119 49Q140 44 144 65Q170 65 162 87Q146 102 102 98Q58 110 36 94Z"/>
+      <path fill="#f1e3ef" stroke="none" d="M33 83C26 75 37 61 51 65Q50 47 67 49C78 17 113 26 116 54Q136 47 141 69Q160 67 160 82Q149 74 131 84Q119 62 93 75Q76 59 61 80Q44 74 33 83Z"/>
+      <path stroke="#704465" d="M67 49Q76 51 77 57M104 72Q119 65 132 84M114 53Q104 56 100 60"/>
+      <path fill="#6cc6dc" stroke="#005a75" stroke-width="3" d="M43 109Q29 118 34 125Q45 132 43 109ZM68 115Q45 129 57 137Q70 143 68 115ZM91 104Q74 115 82 119Q91 124 91 104ZM31 137Q19 146 26 150Q33 153 31 137Z"/>
+
+      {/* Notes rising from the island. */}
+      <g stroke="#613c58" transform="translate(-6 -12)">
+        <path fill="#cc4e66" d="M138 68Q125 64 121 73C116 88 145 88 145 71V49L175 41L177 56Q160 52 159 66Q159 75 170 74Q186 72 185 58L182 25L137 38Z"/>
+        <path stroke="#f3a092" stroke-width="3" d="M143 41L177 31"/>
+        <path fill="#fa9251" transform="translate(1 6)" d="M200 86Q180 82 182 97C185 109 208 102 207 89L204 71Q210 80 218 75Q209 72 207 60Q200 52 197 62Z"/>
+      </g>
+      <path fill="#e0a267" d="M87 128Q107 173 138 168L152 187L172 177L189 182L199 167Q234 160 236 121Z"/>
+      <path fill="#995955" stroke="none" d="M147 163L154 185L171 175L186 179L196 164Q223 157 232 129L183 143L170 163Z"/>
+      <path stroke="#754458" d="M108 146L120 158M138 168L131 150M172 177L177 153M199 167L205 149"/>
+      <path fill="#37b899" stroke="#1b5447" d="M76 127Q82 98 121 110Q143 88 165 107Q191 102 212 113Q238 99 246 122Q254 142 223 142Q208 161 190 148Q170 164 146 146Q114 159 101 143Q77 145 76 127Z"/>
+      <path fill="#abcf60" stroke="none" d="M82 124Q92 104 124 114Q140 95 164 111Q200 104 211 118Q238 104 244 124Q226 115 206 131Q187 137 169 128Q132 139 110 128Q99 121 82 124Z"/>
+      <path stroke="#1b5447" stroke-width="2.5" d="M101 120L108 125L110 117M187 119L191 123L197 118M214 129L218 128"/>
+      <g stroke="#1b5447" stroke-width="3">
+        <path fill="#7bb653" d="M155 126Q154 109 135 111Q136 125 155 126ZM156 123Q158 106 174 106Q172 121 156 123Z"/>
+        <path d="M155 124L153 98"/>
+        <path fill="#fff7d0" stroke="#704465" d="M148 88C144 75 166 76 162 90C174 86 176 103 163 101C164 115 146 112 149 102C133 105 134 87 148 88Z"/>
+        <circle fill="#f8db77" stroke="#9d5635" cx="155" cy="95" r="5"/>
+      </g>
+      <path fill="#f3f4db" d="M59 165Q55 152 76 151Q84 131 100 143Q107 137 115 152Q132 148 137 164Q108 178 59 165ZM202 155Q206 141 220 143Q231 122 247 138Q262 129 269 145Q288 143 294 154Q262 171 202 155Z"/>
+      <path fill="#f8db77" stroke="#875631" stroke-width="2.5" d="M48 11Q49 24 60 26Q49 28 47 40Q44 28 34 26Q45 23 48 11ZM275 101L278 110L286 113L278 117L275 125L271 117L263 113L271 110Z"/>
+    </g>
+  )}
+</svg>
