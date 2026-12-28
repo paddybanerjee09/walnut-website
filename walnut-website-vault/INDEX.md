@@ -14,3 +14,7 @@ tags: [index]
 | Retired choices | archive | No superseded decisions yet. |
 
 See [standing instructions](../AGENTS.md) and [design guidance](../UIUX_GUIDELINES.md).
+## Features
+
+- [Navigation and metadata](features/navigation-20261228-0404-01.md) covers both routes, menu focus and inactive social icons.
+- [Game](features/gate-20261228-0404-01.md) covers hints, success and replay.

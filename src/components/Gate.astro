@@ -1,0 +1,238 @@
+---
+import Woods from './gate/Woods.astro';
+import Door from './gate/Door.astro';
+import Symbol from './gate/Symbol.astro';
+
+const choices = ['Leaf', 'Moon', 'Acorn'] as const;
+const sequence = [...choices, 'Leaf', 'Moon'] as const;
+---
+
+<div class="clearing">
+  <Woods />
+  <h1>Coming soon…</h1>
+  <div id="gate" role="group" aria-labelledby="gate-question" aria-describedby="gate-pattern">
+    <Door />
+    <div class="riddle">
+      <p id="gate-question">Which symbol comes next?</p>
+      <div id="gate-pattern" role="img" aria-label={sequence.join(', ') + ', blank.'}>
+        {sequence.map(name => <Symbol name={name} />)}
+        <span class="blank"><Symbol name="Blank" /></span>
+        <span class="answer"><Symbol name="Acorn" /></span>
+      </div>
+      <div class="tray">
+        <div class="choices" hidden>
+          {choices.map(name => (
+            <button type="button" aria-label={name} value={name}>
+              <Symbol name={name} />
+            </button>
+          ))}
+        </div>
+        <button type="button" class="replay" hidden>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 4V10H9M4 10A8.2 8.2 0 1 1 5 17"/>
+          </svg>
+          Play again
+        </button>
+        <noscript>
+          <details>
+            <summary>Check your answer</summary>
+            The acorn follows the moon!
+          </details>
+        </noscript>
+      </div>
+      <p id="gate-status" role="status" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const gate = document.querySelector<HTMLElement>('#gate')!;
+  const pattern = gate.querySelector('#gate-pattern')!;
+  const initial = pattern.getAttribute('aria-label')!;
+  const choices = gate.querySelector<HTMLElement>('.choices')!;
+  const replay = gate.querySelector<HTMLButtonElement>('.replay')!;
+  const feedback = gate.querySelector<HTMLElement>('#gate-status')!;
+
+  function setOpen(open: boolean) {
+    gate.toggleAttribute('data-open', open);
+    pattern.setAttribute('aria-label', open ? initial.replace('blank', 'Acorn') : initial);
+    choices.hidden = open;
+    replay.hidden = !open;
+    feedback.textContent = open ? 'You found the way in! We’re still building what’s beyond it.' : '';
+    const target = open ? replay : choices.querySelector('button')!;
+    target.focus({ preventScroll: true });
+  }
+
+  choices.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      if (button.value === 'Acorn') {
+        setOpen(true);
+      } else {
+        const hint = 'Look at the first moon. What follows it?';
+        feedback.textContent = feedback.textContent === hint
+          ? 'Try saying the first three symbols out loud.'
+          : hint;
+      }
+    });
+  });
+  replay.addEventListener('click', () => setOpen(false));
+  choices.hidden = false;
+</script>
+
+<style>
+  .clearing {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(1rem, 3svh, 2.5rem);
+    min-height: calc(100svh - var(--header));
+    padding: 1.25rem 0;
+    text-align: center;
+    color: var(--cream);
+    background: var(--abyss);
+  }
+  h1 {
+    position: relative;
+    margin: 0;
+    font-family: var(--roman);
+    font-size: clamp(1.65rem, min(7.3vw, 9.7svh), 6rem);
+    font-weight: 400;
+    line-height: 1.14;
+    color: var(--butter);
+    paint-order: stroke fill;
+    -webkit-text-stroke: .075em var(--abyss);
+    text-shadow: 0 .07em var(--abyss);
+  }
+  #gate {
+    position: relative;
+    width: min(96%, clamp(32rem, 74svh, 43rem));
+  }
+  .riddle {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: clamp(1rem, 2.3svh, 1.35rem);
+    padding: max(30%, 8.8rem) 0 max(9%, 3rem);
+  }
+  #gate-question, #gate-status {
+    margin: 0;
+    text-wrap: balance;
+    max-width: 70%;
+    line-height: 1.22;
+    text-shadow: 0 2px #41273a;
+  }
+  #gate-question {
+    font-family: var(--penelope, var(--caligo));
+    font-size: clamp(1.25rem, min(5.75vw, 3.8svh), 2.125rem);
+  }
+  #gate-pattern {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1%;
+    width: 82%;
+    padding: 1.4% 3%;
+    background: #ecae66;
+    border: 4px solid #362337;
+    box-shadow: inset 0 4px #ffd481, 0 4px #512e42;
+    border-radius: 22px 18px 23px 16px;
+  }
+  .blank {
+    background: #ffdb91;
+    border: 2px dashed #75474a;
+    border-radius: 40%;
+  }
+  .answer, [data-open] .blank, .tray [hidden] { display: none; }
+  [data-open] .answer { display: block; }
+  #gate-pattern :global(svg), .choices :global(svg) {
+    width: 100%;
+    height: 100%;
+  }
+  .tray, .choices {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: min(4vw, clamp(.75rem, 2vw, 1.5rem));
+  }
+  .tray {
+    --size: min(20vw, clamp(3.7rem, min(16vw, 10svh), 5.6rem));
+    max-width: 90%;
+    min-height: var(--size);
+    margin-top: .25rem;
+  }
+  button {
+    cursor: pointer;
+    padding: min(2.5vw, .45rem);
+    background: var(--cream);
+    color: var(--abyss);
+    border: var(--edge) solid var(--abyss);
+    border-radius: 20px 15px 18px 15px;
+    box-shadow: 0 4px #bf7544, 0 7px var(--abyss);
+    transition: transform var(--press), background-color var(--press), box-shadow var(--press);
+    touch-action: manipulation;
+  }
+  .choices button { width: var(--size); height: var(--size); }
+  .replay {
+    display: inline-flex;
+    align-items: center;
+    padding: .65rem min(4vw, 1.15rem);
+    gap: .5rem;
+    background-color: var(--butter);
+    font-size: 1.375rem;
+  }
+  .replay svg { width: 1.2em; }
+  @media (hover: hover) {
+    button:hover {
+      transform: translateY(-3px) scale(1.045);
+      background-color: var(--butter);
+    }
+  }
+  button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px var(--abyss);
+    background-color: var(--butter);
+  }
+  button:focus-visible, summary:focus-visible {
+    outline: 4px solid var(--cream);
+    outline-offset: 7px;
+  }
+  #gate-status {
+    align-content: center;
+    padding: .28em .4em;
+    font-size: clamp(1.125rem, min(4vw, 2.65svh), 1.4rem);
+    min-height: 3.05em;
+    border-radius: 13px;
+  }
+  #gate-status:not(:empty), [data-open] #gate-question {
+    background: #41273a;
+  }
+  [data-open] #gate-question {
+    border-radius: 13px;
+    box-shadow: 0 0 0 .25em #41273a;
+  }
+  details {
+    cursor: pointer;
+    max-width: 70%;
+    font-size: 1.25rem;
+  }
+  @media (max-width: 38rem) {
+    h1 { font-size: 8.75vw; }
+  }
+  @media (max-width: 30rem) {
+    #gate-pattern { width: 88%; border-width: 3px; border-radius: 13px; }
+    #gate-status { min-height: 4.25em; }
+  }
+  @media (min-width: 38rem) and (max-height: 50rem) {
+    .clearing { gap: 1.1rem; padding-block: 1rem; }
+    .riddle { gap: .95rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    button { transition: none; }
+    button:hover, button:active { transform: none; }
+  }
+</style>
