@@ -13,6 +13,22 @@ interface Member {
 
 export const team: Member[] = [
   {
+    name: 'Paddy Banerjee',
+    role: 'Game Developer',
+    description: 'To be done',
+    portrait: 'paddy', focus: '55% 35%', ratio: '8/7', tilt: '4deg', zoom: 1.28,
+    linkedin: 'https://www.linkedin.com/in/paddy-banerjee-266921412/',
+    github: 'https://github.com/paddybanerjee09',
+  },
+  {
+    name: 'David Jedlovsky',
+    role: 'Game Developer',
+    description: 'To be done',
+    portrait: 'david', focus: '61% 62%', ratio: '10/11', tilt: '-4deg', zoom: 1.38,
+    linkedin: 'https://www.linkedin.com/in/david-jedlovsky-06943a357/',
+    github: 'https://github.com/David-Jed',
+  },
+  {
     name: 'Summer Maloor',
     role: 'Co-Founder/Research',
     description: 'To be done',
@@ -32,21 +48,5 @@ export const team: Member[] = [
     description: 'To be done',
     portrait: 'jahanvi', focus: '50% 22%', ratio: '9/10', tilt: '-3deg', zoom: 1.1,
     linkedin: 'https://www.linkedin.com/in/jahanvi-shah-2995563a1/',
-  },
-  {
-    name: 'Paddy Banerjee',
-    role: 'Game Developer',
-    description: 'To be done',
-    portrait: 'paddy', focus: '75% 16%', ratio: '1/1', tilt: '4deg', zoom: 1.26,
-    linkedin: 'https://www.linkedin.com/in/paddy-banerjee-266921412/',
-    github: 'https://github.com/paddybanerjee09',
-  },
-  {
-    name: 'David Jedlovsky',
-    role: 'Game Developer',
-    description: 'To be done',
-    portrait: 'david', focus: '61% 62%', ratio: '10/11', tilt: '-4deg', zoom: 1.38,
-    linkedin: 'https://www.linkedin.com/in/david-jedlovsky-06943a357/',
-    github: 'https://github.com/David-Jed',
   },
 ];

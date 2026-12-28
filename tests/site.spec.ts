@@ -9,11 +9,11 @@ const sections = [
 ] as const;
 
 const people = [
+  ['Paddy Banerjee', 'Game Developer', 'paddy-banerjee-266921412', 'paddybanerjee09'],
+  ['David Jedlovsky', 'Game Developer', 'david-jedlovsky-06943a357', 'David-Jed'],
   ['Summer Maloor', 'Co-Founder/Research', 'summer-maloor-5540b5371'],
   ['Laisha Soni', 'Co-Founder/Research', 'laisha-soni'],
   ['Jahanvi Shah', 'Game Artist', 'jahanvi-shah-2995563a1'],
-  ['Paddy Banerjee', 'Game Developer', 'paddy-banerjee-266921412', 'paddybanerjee09'],
-  ['David Jedlovsky', 'Game Developer', 'david-jedlovsky-06943a357', 'David-Jed'],
 ] as const;
 
 async function checkSocials(page: Page) {
@@ -102,6 +102,17 @@ for (const route of ['/', '/game/']) {
   });
 }
 
+test('the missing-page screen offers both routes on phones and desktop', async ({ page }) => {
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 720 });
+    await page.goto('/404.html');
+    await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Back home' })).toHaveAttribute('href', '/');
+    await expect(page.getByRole('link', { name: 'Game' })).toHaveAttribute('href', '/game/');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+});
+
 test('home sections and profile assignments match the supplied records', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('main h2')).toHaveText(sections.map(([, label]) => label));
@@ -123,8 +134,11 @@ test('home sections and profile assignments match the supplied records', async (
   }
   const contact = page.locator('#contact-us');
   for (const field of ['Email', 'Phone']) await expect(contact.getByText(field, { exact: true })).toBeVisible();
-  await expect(contact.getByText('To be added', { exact: true })).toHaveCount(2);
-  await expect(contact.locator('a[href^="mailto:"], a[href^="tel:"], form')).toHaveCount(0);
+  await expect(contact.getByRole('link', { name: 'team@playwalnut.com', exact: true }))
+    .toHaveAttribute('href', 'mailto:team@playwalnut.com');
+  await expect(contact.getByRole('link', { name: '226-868-8999', exact: true }))
+    .toHaveAttribute('href', 'tel:+12268688999');
+  await expect(contact.getByRole('form', { name: 'Write to us' })).toBeVisible();
 });
 
 test('desktop and mobile links land below navigation from either page', async ({ page }) => {
@@ -184,5 +198,7 @@ test.describe('progressive enhancement', () => {
     await link.click();
     await checkAnchor(page, 'our-mission');
     await expect(page.locator('#meet-the-team img')).toHaveCount(5);
+    await expect(page.locator('#contact-form')).toBeHidden();
+    await expect(page.getByRole('link', { name: 'team@playwalnut.com' })).toBeVisible();
   });
 });

@@ -7,6 +7,8 @@ playwright-report/
 test-results/
 coverage/
 .env*
+.dev.vars*
+.wrangler/
 *.log
 *.zip
 *.tar*

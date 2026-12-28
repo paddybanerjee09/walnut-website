@@ -1,12 +1,14 @@
 ---
 title: Website delivery
-updated: 2026-12-28T04:19:51-05:00
+updated: 2026-12-28T14:49:16-05:00
 status: idle
 tags: [delivery]
 routes: ["/", "/game/"]
 ---
 # Idle
 
-The two-route website and local QA workflow are complete. No active implementation task or unresolved build blocker.
+The website is prepared for Cloudflare Pages. The [launch checklist](architecture/launch-20261228-1445-01.md) covers the GitHub integration, production secret, domain and verification. Use www.playwalnut.com to retain Porkbun DNS and existing email routes.
 
-Future work when supplied includes approved biographies, contact details, social destinations, any licensed decorative webfont and the final site origin. Cloudflare Pages provisioning and Porkbun domain setup are separate. See the [project map](INDEX.md) for the relevant notes.
+The local Resend key was deliberately left unset. The repository contains no credentials. Local acceptance tests do not establish that a hosting account is connected or that mail has been delivered.
+
+Future work when supplied includes approved biographies, social destinations and any licensed decorative webfont. See the [project map](INDEX.md) for the relevant notes.

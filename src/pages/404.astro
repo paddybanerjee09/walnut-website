@@ -1,0 +1,37 @@
+---
+import Icon from '../components/Icon.astro';
+import '../styles/global.css';
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fff5d9" />
+    <link rel="icon" href="/brand/favicon.png" type="image/png" />
+    <title>Page not found | Walnut</title>
+  </head>
+  <body>
+    <main>
+      <img src="/brand/walnut-320.webp" alt="Walnut" width="148" height="148" />
+      <h1>Page not found</h1>
+      <p>This link doesn’t lead anywhere. Try one of these paths.</p>
+      <nav aria-label="Walnut">
+        <a class="press" href="/"><Icon name="book"/>Back home</a>
+        <a class="press" href="/game/"><Icon name="game"/>Game</a>
+      </nav>
+    </main>
+  </body>
+</html>
+<style>
+  main {
+    min-height: 100svh; padding: 2rem var(--space); text-align: center;
+    display: grid; place-content: center; justify-items: center; gap: 1.25rem;
+  }
+  h1 { font-size: clamp(1.65rem, 5vw, 3.8rem); }
+  p { color: var(--moss); text-wrap: balance; }
+  nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin-top: .5rem; }
+  a { display: flex; align-items: center; gap: .5rem; padding: .6rem 1rem; }
+  a:last-child { background-color: var(--paper); }
+</style>
