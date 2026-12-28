@@ -2,7 +2,8 @@
 import BrandIcon from './BrandIcon.astro';
 import Heading from './Heading.astro';
 import { team } from '../data/team';
-import { newTab } from '../links';
+
+const newTab = { target: '_blank', rel: 'noopener noreferrer', title: 'Opens in a new tab' } as const;
 ---
 <section id="meet-the-team" aria-labelledby="team-title" tabindex="-1">
   <div id="team-title"><Heading>Meet the Team</Heading></div>

@@ -28,18 +28,11 @@ const share = Astro.site ? new URL('/brand/share.png', Astro.site).href : '/bran
     <link rel="preload" href="/fonts/Caligo.ttf" as="font" type="font/ttf" crossorigin />
   </head>
   <body>
-    <button type="button" class="skip press" hidden>Skip to content</button>
-    <noscript><a href="#main" class="skip press">Skip to content</a></noscript>
+    <a href="#main" class="skip press">Skip to content</a>
     <Navigation />
     <main id="main" tabindex="-1"><slot /></main>
   </body>
 </html>
-<script>
-  // Keyboard users must be able to bypass the header in the current tab.
-  const skip = document.querySelector<HTMLButtonElement>('button.skip')!;
-  skip.addEventListener('click', () => document.getElementById('main')!.focus());
-  skip.hidden = false;
-</script>
 <style>
   .skip { position: fixed; top: 12px; left: 12px; padding: .5em 1em; z-index: 20; transform: translateY(-160%); }
   .skip:focus { transform: none; }

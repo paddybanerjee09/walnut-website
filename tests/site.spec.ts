@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 const sections = [
@@ -25,19 +25,6 @@ async function checkSocials(page: Page) {
     const interactive = 'a, button, [role="link"], [role="button"], [tabindex="0"]';
     expect(await icon.evaluate((el, selector) => !!(el.closest(selector) || el.querySelector(selector)), interactive)).toBe(false);
   }
-}
-
-async function openTab(link: Locator, keyboard = false) {
-  const source = link.page();
-  const original = source.url();
-  const [tab] = await Promise.all([
-    source.waitForEvent('popup'),
-    keyboard ? link.press('Enter') : link.click(),
-  ]);
-  await tab.waitForLoadState();
-  await expect(source).toHaveURL(original);
-  expect(await tab.evaluate(() => window.opener === null)).toBe(true);
-  return tab;
 }
 
 async function checkAnchor(page: Page, id: string) {
@@ -104,7 +91,7 @@ for (const route of ['/', '/game/']) {
     expect(failures).toEqual([]);
     expect(await page.evaluate(() => scrollY)).toBe(0);
     await page.keyboard.press('Tab');
-    await expect(page.getByRole('button', { name: 'Skip to content' })).toBeFocused();
+    await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
     await page.keyboard.press('Enter');
     await expect(page.locator('#main')).toBeFocused();
   });
@@ -115,11 +102,27 @@ for (const route of ['/', '/game/']) {
   });
 }
 
-test('all destination links request isolated tabs, including profiles and email fallback', async ({ page }) => {
-  for (const route of ['/', '/game/', '/404.html']) {
+test('only LinkedIn and GitHub profiles open isolated tabs', async ({ page, context }) => {
+  for (const route of ['/game/', '/404.html', '/']) {
     await page.goto(route);
-    const invalid = page.locator('a[href]:not([target="_blank"][rel~="noopener"][rel~="noreferrer"])');
-    await expect(invalid).toHaveCount(0);
+    await expect(page.locator('a:not(#meet-the-team a):is([target], [title*="new tab" i])')).toHaveCount(0);
+  }
+  const profiles = page.locator('#meet-the-team a');
+  await expect(profiles.and(page.locator('[target="_blank"][rel~="noopener"][rel~="noreferrer"]'))).toHaveCount(7);
+
+  // Intercept the first request of each popup before it reaches a third party.
+  await context.route(/^https:\/\/(www\.linkedin\.com|github\.com)\//, route =>
+    route.fulfill({ contentType: 'text/html', body: '<title>Profile</title>' }));
+  for (const network of ['LinkedIn', 'GitHub']) {
+    const link = page.getByRole('link', { name: `David Jedlovsky on ${network}` });
+    const href = await link.getAttribute('href');
+    const popup = page.waitForEvent('popup');
+    await link.click();
+    const tab = await popup;
+    await expect(tab).toHaveURL(href!);
+    expect(await tab.evaluate(() => window.opener === null)).toBe(true);
+    await tab.close();
+    await expect(page).toHaveURL('/');
   }
 });
 
@@ -162,35 +165,31 @@ test('home sections and profile assignments match the supplied records', async (
   await expect(contact.getByRole('form', { name: 'Write to us' })).toBeVisible();
 });
 
-for (const width of [1366, 390]) {
-  test.describe(`navigation at ${width}px`, () => {
-    // Set the context viewport so the newly opened tabs inherit it too.
-    test.use({ viewport: { width, height: 800 }, reducedMotion: 'reduce' });
-    test('links from either page open fresh tabs below the header', async ({ page }) => {
-      const follow = async (source: Page, href: string) => {
-        const menu = source.getByRole('button', { name: /menu/i });
-        if (await menu.isVisible()) await menu.click();
-        const tab = await openTab(source.locator(`#main-nav a[href="${href}"]`));
-        if (width === 390) await expect(menu).toHaveAttribute('aria-expanded', 'false');
-        return tab;
-      };
-      await page.goto('/');
-      const game = await follow(page, '/game/');
-      await expect(game).toHaveURL('/game/');
-      await expect(game.locator('#main-nav a[href="/game/"]')).toHaveAttribute('aria-current', 'page');
-      for (const source of [page, game]) {
-        for (const [id] of sections) {
-          const tab = await follow(source, '/#' + id);
-          await checkAnchor(tab, id);
-          await expect(tab.locator(`#main-nav a[href="/#${id}"]`)).toHaveAttribute('aria-current', 'location');
-          await tab.close();
-        }
-      }
-    });
-  });
-}
+test('desktop and mobile links land below navigation from either page', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  for (const width of [1366, 390]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const menu = page.getByRole('button', { name: /menu/i });
+    const follow = async (href: string) => {
+      if (await menu.isVisible()) await menu.click();
+      await page.locator(`#main-nav a[href="${href}"]`).click();
+    };
+    for (const [id] of sections) {
+      await follow('/#' + id);
+      await checkAnchor(page, id);
+      await expect(page.locator(`#main-nav a[href="/#${id}"]`)).toHaveAttribute('aria-current', 'location');
+      await follow('/game/');
+      await expect(page).toHaveURL('/game/');
+      await expect(page.locator('#main-nav a[href="/game/"]')).toHaveAttribute('aria-current', 'page');
+      await follow('/#' + id);
+      await checkAnchor(page, id);
+      if (width === 390) await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    }
+  }
+});
 
-test('mobile menu returns keyboard focus after dismissal and opening a tab', async ({ page }) => {
+test('mobile menu handles keyboard dismissal and same-page selection', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto('/');
   const menu = page.getByRole('button', { name: /menu/i });
@@ -205,11 +204,9 @@ test('mobile menu returns keyboard focus after dismissal and opening a tab', asy
   await expect(menu).toBeFocused();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
   await page.keyboard.press('Space');
-  const tab = await openTab(first, true);
-  await checkAnchor(tab, 'about-walnut');
-  await tab.close();
+  await first.press('Enter');
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
-  await expect(menu).toBeFocused();
+  await checkAnchor(page, 'about-walnut');
 });
 
 test.describe('progressive enhancement', () => {
@@ -226,10 +223,10 @@ test.describe('progressive enhancement', () => {
     await expect(page.locator('noscript details')).toContainText('The acorn follows the moon!');
     const link = page.locator('#main-nav a[href="/#our-mission"]');
     await expect(link).toBeVisible();
-    const home = await openTab(link);
-    await checkAnchor(home, 'our-mission');
-    await expect(home.locator('#meet-the-team img')).toHaveCount(5);
-    await expect(home.locator('#contact-form')).toBeHidden();
-    await expect(home.getByRole('link', { name: 'team@playwalnut.com' })).toBeVisible();
+    await link.click();
+    await checkAnchor(page, 'our-mission');
+    await expect(page.locator('#meet-the-team img')).toHaveCount(5);
+    await expect(page.locator('#contact-form')).toBeHidden();
+    await expect(page.getByRole('link', { name: 'team@playwalnut.com' })).toBeVisible();
   });
 });

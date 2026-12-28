@@ -1,6 +1,5 @@
 ---
 import Icon from '../components/Icon.astro';
-import { newTab } from '../links';
 import '../styles/global.css';
 ---
 <!doctype html>
@@ -19,8 +18,8 @@ import '../styles/global.css';
       <h1>Page not found</h1>
       <p>This link doesn’t lead anywhere. Try one of these paths.</p>
       <nav aria-label="Walnut">
-        <a class="press" href="/" {...newTab}><Icon name="book"/>Back home</a>
-        <a class="press" href="/game/" {...newTab}><Icon name="game"/>Game</a>
+        <a class="press" href="/"><Icon name="book"/>Back home</a>
+        <a class="press" href="/game/"><Icon name="game"/>Game</a>
       </nav>
     </main>
   </body>
