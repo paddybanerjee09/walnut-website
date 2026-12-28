@@ -1,6 +1,6 @@
 ---
 title: Website delivery
-updated: 2026-12-28T03:53:00-05:00
+updated: 2026-12-28T03:58:35-05:00
 status: active
 tags: [delivery]
 routes: ["/", "/game/"]
@@ -8,4 +8,4 @@ routes: ["/", "/game/"]
 # Initial website
 Build both static routes on feat/walnut-landing, verify, then deliver through a PR to main.
 
-Next up are font rights, asset preparation and the Astro foundation. The lone reference lacks its companion and cannot serve as production art.
+Next up are the home scene and navigation. Assets are ready. Penelope remains a private font proof.
