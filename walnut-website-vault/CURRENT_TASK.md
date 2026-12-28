@@ -1,6 +1,6 @@
 ---
 title: Website delivery
-updated: 2026-12-28T04:17:55-05:00
+updated: 2026-12-28T04:19:51-05:00
 status: idle
 tags: [delivery]
 routes: ["/", "/game/"]

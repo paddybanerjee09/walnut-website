@@ -27,7 +27,10 @@ try {
     await capture(`home-${width}`, true);
     if (width === 390 || width === 1440) {
       await capture(`hero-${width}`);
-      await page.locator('#meet-the-team').screenshot({ path: `.qa/team-${width}.png`, animations: 'disabled' });
+      // Clip the document without scrolling a tall roster behind the sticky header.
+      const clip = await page.locator('#meet-the-team').boundingBox();
+      if (!clip) throw new Error('Missing team section');
+      await page.screenshot({ path: `.qa/team-${width}.png`, fullPage: true, clip, animations: 'disabled' });
       await load('/');
       if (width === 390) {
         await page.getByRole('button', { name: /menu/i }).press('Enter');
