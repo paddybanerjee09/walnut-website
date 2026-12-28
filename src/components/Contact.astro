@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import { contacts } from '../data/contact';
+const fields = [
+  { label: 'Email', icon: 'letter', scheme: 'mailto:', value: contacts.email },
+  { label: 'Phone', icon: 'phone', scheme: 'tel:', value: contacts.phone },
+] as const;
+---
+<section id="contact-us" aria-labelledby="contact-title" tabindex="-1">
+  <svg class="hill" viewBox="0 0 1440 82" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 22Q162 84 482 33T960 39Q1270 80 1440 16V83H0Z" fill="#60b781"/>
+    <path d="M0 37Q159 102 482 46T960 52Q1268 103 1440 28V83H0Z" fill="var(--moss)"/>
+  </svg>
+  <div class="closing">
+    <svg class="post" viewBox="0 0 355 305" aria-hidden="true">
+      <use href="#bush" transform="translate(63 255) scale(1 .72)" color="#4a9e56"/>
+      <path d="M4 270Q193 212 350 270Q222 323 4 270" fill="#75b649"/>
+      <g stroke="#492e25" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M170 175H207V269L170 266Z" fill="#b76432"/>
+        <path d="M183 196L181 224M193 234V259" stroke="#efac56" stroke-width="5"/>
+        <path d="M105 179V113Q104 63 156 64L252 59Q306 61 302 111V169Z" fill="#dc5251"/>
+        <path d="M156 74L251 69Q279 70 282 91L163 99Z" stroke="none" fill="#ff845a"/>
+        <path d="M89 180V113C90 48 188 45 187 113V180Z" fill="#ff9759"/>
+        <path d="M102 170V115C105 67 170 68 174 116V170Z" fill="#58313b"/>
+        <path d="M67 180L301 169V188L65 197Z" fill="#edac55"/>
+        <path d="M221 133V17H280L269 33L281 50H224" fill="#ffc14e"/>
+        <circle cx="221" cy="131" r="10" fill="#f8db77"/>
+        <g transform="rotate(-17 105 145)">
+          <rect x="40" y="114" width="112" height="73" rx="7" fill="#fff0c3"/>
+          <path d="M45 120L96 162L147 120" fill="#ffdc85"/>
+          <circle cx="96" cy="157" r="12" fill="#cc4e66"/>
+        </g>
+        <path d="M42 99L20 89M64 82L49 55M88 67L89 51" stroke="#ffdb82"/>
+      </g>
+      <use href="#sprout" transform="translate(119 267) rotate(-22) scale(1.17)"/>
+      <use href="#sprout" transform="translate(256 273) rotate(15) scale(.81)"/>
+      <use href="#flower" transform="translate(84 236) scale(.8)" color="#ffdc77"/>
+      <use href="#flower" transform="translate(132 255) scale(.57)" color="#fff5d9"/>
+    </svg>
+    <div class="message">
+      <h2 id="contact-title">Contact Us</h2>
+      <p>Have a question about Walnut or an idea for a puzzle? We’d love to hear from families, educators and collaborators.</p>
+      <dl>
+        {fields.map(({ label, icon, value, scheme }) =>
+          <div>
+            <dt><Icon name={icon}/>{label}</dt>
+            <dd>{value ? <a href={scheme + value}>{value}</a> : 'To be added'}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+  </div>
+  <a class="press top" href="#main" aria-label="Back to top"><Icon name="up"/></a>
+</section>
+<style>
+  section { color: var(--cream); background: var(--moss); padding: clamp(2rem,4vw,5rem) var(--space) 2.2rem; position: relative; }
+  .hill { position: absolute; bottom: calc(100% - 1px); left: 0; width: 100%; height: clamp(2rem,5vw,5rem); }
+  .closing { display: flex; justify-content: center; align-items: center; margin: auto; max-width: 64rem; gap: 9%; }
+  .post { width: 35%; flex: none; }
+  h2 { color: var(--butter); }
+  p { margin: 1rem 0 1.4rem; }
+  dl > div { display: grid; grid-template-columns: 7em 1fr; gap: .5rem; align-items: center; margin: .75rem 0; }
+  dt { display: flex; gap: .6rem; align-items: center; }
+  dd { color: #fff0b4; overflow-wrap: anywhere; }
+  dd a { text-decoration: underline; }
+  .top { display: grid; place-items: center; height: 52px; width: 52px; border-radius: 50%; margin: 2.5rem auto 0; }
+  @media(max-width: 43rem) {
+    .closing { display: block; max-width: 26rem; text-align: center; }
+    .post { width: min(63%, 13rem); margin: 0 auto 1.5rem; }
+    dl { margin: auto; width: max-content; max-width: 100%; text-align: left; }
+    dl > div { grid-template-columns: 6.7em 1fr; }
+    .top { margin-top: 2rem; }
+  }
+</style>
