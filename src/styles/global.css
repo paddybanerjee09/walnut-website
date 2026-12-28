@@ -15,6 +15,24 @@
   src: url("/fonts/Caligo.ttf") format("truetype");
 }
 
+/* Match average glyph widths measured on Walnut headings and introduction. */
+@font-face {
+  font-family: "Walnut Title Fallback";
+  src: local("Georgia");
+  size-adjust: 120.3%;
+  ascent-override: 67%;
+  descent-override: 10.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Walnut Body Fallback";
+  src: local("Trebuchet MS");
+  size-adjust: 81.4%;
+  ascent-override: 117.9%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+
 :root {
   --abyss: #02202b;
   --ocean: #005a75;
@@ -29,8 +47,8 @@
   --clay: #b25b31;
   --moss: #175643;
   --sky: #94dff4;
-  --roman: "Roman SD", Palatino, Georgia, serif;
-  --caligo: Caligo, "Trebuchet MS", Verdana, sans-serif;
+  --roman: "Roman SD", "Walnut Title Fallback", Palatino, Georgia, serif;
+  --caligo: Caligo, "Walnut Body Fallback", "Trebuchet MS", Verdana, sans-serif;
   --penelope: var(--caligo);
   --space: clamp(1.25rem, 4vw, 4rem);
   --room: clamp(3.5rem, 7vw, 7.5rem);
