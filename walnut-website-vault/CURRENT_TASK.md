@@ -1,12 +1,12 @@
 ---
 title: Website delivery
-updated: 2026-12-28T13:22:02-05:00
-status: idle
+updated: 2026-12-28T14:13:38-05:00
+status: active
 tags: [delivery]
 routes: ["/", "/game/"]
 ---
-# Idle
+# Contact form
 
-The local preview on `fix/paddy-portrait` shows [Paddy’s grip at the left edge](features/people-20261228-0409-01.md). The production build and eight layout and profile checks passed. The crop was visually checked at 390px and 1440px. The change is local.
+On `feat/walnut-contact`, [email and phone links](features/people-20261228-0409-01.md) are in place. The build and type checks passed. Both links fit across ten widths from 320px to 1440px. Add a form for sending messages directly from the home page.
 
-Future work when supplied includes approved biographies, contact details, social destinations, any licensed decorative webfont and the final site origin. Cloudflare Pages provisioning and Porkbun domain setup are separate. See the [project map](INDEX.md) for the relevant notes.
+Future work when supplied includes approved biographies, social destinations, any licensed decorative webfont and the final site origin. See the [project map](INDEX.md) for the relevant notes.

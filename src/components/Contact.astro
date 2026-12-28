@@ -2,8 +2,8 @@
 import Icon from './Icon.astro';
 import { contacts } from '../data/contact';
 const fields = [
-  { label: 'Email', icon: 'letter', scheme: 'mailto:', value: contacts.email },
-  { label: 'Phone', icon: 'phone', scheme: 'tel:', value: contacts.phone },
+  { label: 'Email', icon: 'letter', value: contacts.email, href: contacts.email && 'mailto:' + contacts.email },
+  { label: 'Phone', icon: 'phone', value: contacts.phone, href: contacts.phone && 'tel:+1' + contacts.phone.replaceAll('-', '') },
 ] as const;
 ---
 <section id="contact-us" aria-labelledby="contact-title" tabindex="-1">
@@ -41,10 +41,10 @@ const fields = [
       <h2 id="contact-title">Contact Us</h2>
       <p>Have a question about Walnut or an idea for a puzzle? We’d love to hear from families, educators and collaborators.</p>
       <dl>
-        {fields.map(({ label, icon, value, scheme }) =>
+        {fields.map(({ label, icon, value, href }) =>
           <div>
             <dt><Icon name={icon}/>{label}</dt>
-            <dd>{value ? <a href={scheme + value}>{value}</a> : 'To be added'}</dd>
+            <dd>{href ? <a href={href}>{value}</a> : 'To be added'}</dd>
           </div>
         )}
       </dl>
@@ -62,13 +62,16 @@ const fields = [
   dl > div { display: grid; grid-template-columns: 7em 1fr; gap: .5rem; align-items: center; margin: .75rem 0; }
   dt { display: flex; gap: .6rem; align-items: center; }
   dd { color: #fff0b4; overflow-wrap: anywhere; }
-  dd a { text-decoration: underline; }
+  dd a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
   .top { display: grid; place-items: center; height: 52px; width: 52px; border-radius: 50%; margin: 2.5rem auto 0; }
   @media(max-width: 43rem) {
     .closing { display: block; max-width: 26rem; text-align: center; }
     .post { width: min(63%, 13rem); margin: 0 auto 1.5rem; }
     dl { margin: auto; width: max-content; max-width: 100%; text-align: left; }
-    dl > div { grid-template-columns: 6.7em 1fr; }
+    dl > div { grid-template-columns: 5.75em 1fr; }
     .top { margin-top: 2rem; }
+  }
+  @media(max-width: 23rem) {
+    dl > div { grid-template-columns: 1fr; justify-items: center; gap: 0; }
   }
 </style>

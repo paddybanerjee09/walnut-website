@@ -123,8 +123,11 @@ test('home sections and profile assignments match the supplied records', async (
   }
   const contact = page.locator('#contact-us');
   for (const field of ['Email', 'Phone']) await expect(contact.getByText(field, { exact: true })).toBeVisible();
-  await expect(contact.getByText('To be added', { exact: true })).toHaveCount(2);
-  await expect(contact.locator('a[href^="mailto:"], a[href^="tel:"], form')).toHaveCount(0);
+  await expect(contact.getByRole('link', { name: 'team@playwalnut.com', exact: true }))
+    .toHaveAttribute('href', 'mailto:team@playwalnut.com');
+  await expect(contact.getByRole('link', { name: '226-868-8999', exact: true }))
+    .toHaveAttribute('href', 'tel:+12268688999');
+  await expect(contact.locator('form')).toHaveCount(0);
 });
 
 test('desktop and mobile links land below navigation from either page', async ({ page }) => {
