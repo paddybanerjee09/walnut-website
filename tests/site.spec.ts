@@ -9,10 +9,10 @@ const sections = [
 ] as const;
 
 const people = [
-  ['Paddy Banerjee', 'Game Developer', 'paddy-banerjee-266921412', 'paddybanerjee09'],
-  ['David Jedlovsky', 'Game Developer', 'david-jedlovsky-06943a357', 'David-Jed'],
   ['Summer Maloor', 'Co-Founder/Research', 'summer-maloor-5540b5371'],
   ['Laisha Soni', 'Co-Founder/Research', 'laisha-soni'],
+  ['David Jedlovsky', 'Game Developer', 'david-jedlovsky-06943a357', 'David-Jed'],
+  ['Paddy Banerjee', 'Game Developer', 'paddy-banerjee-266921412', 'paddybanerjee09'],
   ['Jahanvi Shah', 'Game Artist', 'jahanvi-shah-2995563a1'],
 ] as const;
 

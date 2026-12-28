@@ -1,13 +1,13 @@
 ---
 title: Website delivery
-updated: 2026-12-28T14:49:16-05:00
-status: idle
+updated: 2026-12-28T15:26:00-05:00
+status: active
 tags: [delivery]
-routes: ["/", "/game/"]
+routes: ["/", "/game/", "/404.html"]
 ---
-# Idle
+# Reorder the team and open links in new tabs
 
-The website is prepared for Cloudflare Pages. The [launch checklist](architecture/launch-20261228-1445-01.md) covers the GitHub integration, production secret, domain and verification. Use www.playwalnut.com to retain Porkbun DNS and existing email routes.
+The [team data](features/people-20261228-0409-01.md) now starts with Summer and Laisha. Check portrait crops and link destinations, update [navigation](features/navigation-20261228-0404-01.md), then verify the build and browser suite before merging through a pull request. Cloudflare Pages builds from main.
 
 The local Resend key was deliberately left unset. The repository contains no credentials. Local acceptance tests do not establish that a hosting account is connected or that mail has been delivered.
 
