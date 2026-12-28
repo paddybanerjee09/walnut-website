@@ -1,0 +1,39 @@
+---
+import Navigation from '../components/Navigation.astro';
+import '../styles/global.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const canonical = Astro.site && new URL(Astro.url.pathname, Astro.site);
+const share = Astro.site ? new URL('/brand/share.png', Astro.site).href : '/brand/share.png';
+---
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content={Astro.url.pathname === '/' ? '#fff5d9' : '#02202b'} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {canonical && <link rel="canonical" href={canonical}/>}
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_CA" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={share} />
+    <meta property="og:image:alt" content="Walnut’s half-brain, half-walnut emblem" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/brand/favicon.png" />
+    <link rel="preload" href="/fonts/Roman.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="preload" href="/fonts/Caligo.ttf" as="font" type="font/ttf" crossorigin />
+  </head>
+  <body>
+    <a href="#main" class="skip press">Skip to content</a>
+    <Navigation />
+    <main id="main" tabindex="-1"><slot /></main>
+  </body>
+</html>
+<style>
+  .skip { position: fixed; top: 12px; left: 12px; padding: .5em 1em; z-index: 20; transform: translateY(-160%); }
+  .skip:focus { transform: none; }
+</style>
