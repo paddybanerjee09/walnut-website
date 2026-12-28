@@ -37,7 +37,7 @@ export const team: Member[] = [
     name: 'Paddy Banerjee',
     role: 'Game Developer',
     description: 'To be done',
-    portrait: 'paddy', focus: '75% 16%', ratio: '1/1', tilt: '4deg', zoom: 1.26,
+    portrait: 'paddy', focus: '0% 50%', ratio: '8/7', tilt: '4deg', zoom: 1,
     linkedin: 'https://www.linkedin.com/in/paddy-banerjee-266921412/',
     github: 'https://github.com/paddybanerjee09',
   },
