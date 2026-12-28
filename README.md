@@ -2,6 +2,8 @@
 
 The illustrated home of a children’s educational RPG in development. The home page introduces the curriculum and team. At [the forest gate](src/pages/game.astro) visitors can try a short pattern puzzle.
 
+Follow the [Cloudflare Pages launch checklist](walnut-website-vault/architecture/launch-20261228-1445-01.md) for the production build, Porkbun domain, Resend secret and verification.
+
 ## Run locally
 
 Use Node 24.18.0 and npm. The site is built with Astro, strict TypeScript and Tailwind via Vite.

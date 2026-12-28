@@ -9,7 +9,7 @@ tags: [index]
 | Trigger | Folder | Scope and links |
 | --- | --- | --- |
 | Start or resume | root | [Index](INDEX.md) · [Current task](CURRENT_TASK.md) |
-| Build or publish | architecture | [Static site](architecture/static-20261228-0353-01.md) · [Release checks](architecture/verification-20261228-0417-02.md) |
+| Build or publish | architecture | [Launch checklist](architecture/launch-20261228-1445-01.md) · [Static site](architecture/static-20261228-0353-01.md) · [Initial checks](architecture/verification-20261228-0417-02.md) |
 | Change the look or assets | decisions | [Artwork and rights](decisions/artwork-20261228-0353-01.md) |
 | Find a page or interaction | features | [Home](features/home-20261228-0406-01.md) · [Header](features/navigation-20261228-0404-01.md) · [Gate](features/gate-20261228-0404-01.md) · [People](features/people-20261228-0409-01.md) |
 | Send an email | features | [Contact form and Resend setup](features/contact-form.md) |
